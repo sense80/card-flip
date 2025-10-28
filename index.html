@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 카드 뒤집기 게임</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 시작 화면 -->
+        <div id="startScreen" class="screen active">
+            <header>
+                <h1>🎮 카드 뒤집기 게임</h1>
+                <p>같은 카드를 찾아 매칭하세요!</p>
+            </header>
+
+            <div class="start-content">
+                <div class="input-section">
+                    <label for="startPlayerName">닉네임을 입력하세요</label>
+                    <input type="text" id="startPlayerName" placeholder="닉네임" maxlength="20" autofocus>
+                </div>
+
+                <div class="difficulty-section">
+                    <h3>난이도 선택</h3>
+                    <p class="difficulty-info">💡 어려운 난이도를 선택하면 랭킹에서 더 유리합니다!</p>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn" data-difficulty="easy">
+                            <span class="difficulty-icon">🌱</span>
+                            <span class="difficulty-name">쉬움</span>
+                            <span class="difficulty-grid">2×2 (4장)</span>
+                            <span class="difficulty-weight">가중치 ×3.5</span>
+                        </button>
+                        <button class="difficulty-btn active" data-difficulty="medium">
+                            <span class="difficulty-icon">🌟</span>
+                            <span class="difficulty-name">보통</span>
+                            <span class="difficulty-grid">4×4 (16장)</span>
+                            <span class="difficulty-weight">가중치 ×1.0</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="hard">
+                            <span class="difficulty-icon">🔥</span>
+                            <span class="difficulty-name">어려움</span>
+                            <span class="difficulty-grid">6×6 (36장)</span>
+                            <span class="difficulty-weight">가중치 ×0.35</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button id="startGameBtn" class="btn btn-primary btn-large">🎮 게임 시작</button>
+
+                <!-- 전체 리더보드 미리보기 -->
+                <div class="leaderboard-preview">
+                    <h3>🏆 전체 랭킹</h3>
+                    <div id="startLeaderboard" class="leaderboard-list">
+                        <p class="loading">리더보드를 불러오는 중...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 게임 화면 -->
+        <div id="gameScreen" class="screen">
+            <header>
+                <div class="game-header">
+                    <h2>플레이어: <span id="currentPlayer">-</span></h2>
+                    <h3>난이도: <span id="currentDifficulty">-</span></h3>
+                </div>
+            </header>
+
+            <!-- 게임 정보 패널 -->
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="label">시도 횟수:</span>
+                    <span class="value" id="attempts">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">매칭된 쌍:</span>
+                    <span class="value" id="matched">0 / 8</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">시간:</span>
+                    <span class="value" id="time">0초</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">현재 순위:</span>
+                    <span class="value" id="currentRank">-</span>
+                </div>
+            </div>
+
+            <!-- 게임 보드 -->
+            <div class="game-board" id="gameBoard">
+                <!-- 카드들이 동적으로 생성됩니다 -->
+            </div>
+
+            <!-- 컨트롤 버튼 -->
+            <div class="controls">
+                <button id="resetBtn" class="btn btn-secondary">🔄 재시작</button>
+                <button id="quitBtn" class="btn btn-secondary">🏠 메인으로</button>
+            </div>
+
+            <!-- 실시간 랭킹 -->
+            <div class="live-ranking">
+                <h3>📊 실시간 랭킹 (현재 난이도)</h3>
+                <div id="liveRankingList" class="ranking-list">
+                    <p class="loading">랭킹을 불러오는 중...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 게임 완료 모달 -->
+    <div id="winModal" class="modal">
+        <div class="modal-content">
+            <h2>🎉 축하합니다!</h2>
+            <p><strong id="finalPlayerName">플레이어</strong>님, 게임을 완료했습니다!</p>
+            <div class="modal-stats">
+                <p>난이도: <strong id="finalDifficulty">-</strong></p>
+                <p>시도 횟수: <strong id="finalAttempts">0</strong></p>
+                <p>완료 시간: <strong id="finalTime">0</strong>초</p>
+                <p>최종 순위: <strong id="finalRank" class="rank-highlight">-</strong></p>
+            </div>
+            <p id="saveStatus" class="save-status"></p>
+            <div class="modal-buttons">
+                <button id="playAgainBtn" class="btn btn-primary">🔄 다시 플레이</button>
+                <button id="backToMenuBtn" class="btn btn-secondary">🏠 메인으로</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase 클라이언트 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- 설정 파일 -->
+    <script src="config.js"></script>
+    
+    <!-- 게임 스크립트 -->
+    <script src="script.js"></script>
+</body>
+</html>
+
